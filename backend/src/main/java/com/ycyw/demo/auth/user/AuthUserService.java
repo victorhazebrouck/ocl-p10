@@ -35,4 +35,8 @@ public class AuthUserService {
     public Mono<AuthUserEntity> editUser(AuthUserEntity user) {
         return authUserRepository.save(user);
     }
+
+    public Mono<AuthUserEntity> findAvailableHelper() {
+        return authUserRepository.findFirstByRole("HELPER");
+    }
 }

@@ -13,15 +13,14 @@ public class ChatDtos {
 
         public long id;
         public AuthUserEntity client;
-        public AuthUserEntity seller;
+        public AuthUserEntity helper;
         public List<ChatMessageEntity> chats;
     }
 
     @Data
     public static class ChatCreateDto {
 
-        public long clientId;
-        public long sellerId;
+        public String firstMessage;
     }
 
     @Data

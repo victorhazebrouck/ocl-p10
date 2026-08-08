@@ -1,10 +1,6 @@
-import { Id, ISOStringDate } from "@app/models/utils";
-
 export interface User {
-  id: Id;
+  id: number;
   username: string;
   email: string;
-  emailVerified: string;
-  createdAt: ISOStringDate;
-  updatedAt: ISOStringDate;
+  role: "USER" | "HELPER";
 }

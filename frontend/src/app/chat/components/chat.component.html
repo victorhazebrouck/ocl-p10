@@ -1,0 +1,115 @@
+<div class="chat-test">
+
+  <!-- Error -->
+  @if (error) {
+    <div class="error">
+      {{ error }}
+    </div>
+  }
+
+  <!-- Create chat -->
+  <div class="create-chat">
+    <input
+      [(ngModel)]="firstMessage"
+      placeholder="First message"
+      (keyup.enter)="createChat()"
+    />
+
+    <button
+      type="button"
+      (click)="createChat()"
+      [disabled]="loading"
+    >
+      Create chat
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+    <p>Loading...</p>
+  }
+
+  <!-- Chat list -->
+  @if (!loading && chats.length > 0) {
+    <ul>
+      @for (chat of chats; track chat.id) {
+        <li>
+          <span>
+            Chat #{{ chat.id }}
+            — Client: {{ chat.clientId }}
+            — Helper: {{ chat.helperId }}
+          </span>
+
+          <button
+            type="button"
+            (click)="openChat(chat.id)"
+          >
+            Open
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (!loading && chats.length === 0) {
+    <p>No chats found.</p>
+  }
+
+  <!-- Selected chat -->
+  @if (selectedChat) {
+    <div class="selected-chat">
+
+      <h3>
+        Chat #{{ selectedChat.id }}
+      </h3>
+
+      <p>
+        Client: {{ selectedChat.client.email }}
+      </p>
+
+      <p>
+        Helper: {{ selectedChat.helper.email }}
+      </p>
+
+      <!-- Messages -->
+      <div class="messages">
+
+        @if (selectedChat.chats.length === 0) {
+          <p>No messages yet.</p>
+        }
+
+        @for (chatMessage of selectedChat.chats; track chatMessage.id) {
+          <div class="message">
+            <strong>
+              User {{ chatMessage.ownerId }}:
+            </strong>
+
+            {{ chatMessage.contents }}
+          </div>
+        }
+
+      </div>
+
+      <!-- Send message -->
+      <div class="send-message">
+
+        <input
+          [(ngModel)]="message"
+          placeholder="Message"
+          (keyup.enter)="sendMessage()"
+        />
+
+        <button
+          type="button"
+          (click)="sendMessage()"
+          [disabled]="!message.trim()"
+        >
+          Send
+        </button>
+
+      </div>
+
+    </div>
+  }
+
+</div>

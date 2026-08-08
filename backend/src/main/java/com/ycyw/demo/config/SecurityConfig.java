@@ -26,6 +26,7 @@ public class SecurityConfig {
         AuthUserJwtAuthenticationConverter jwtAuthConverter
     ) {
         return http
+            .cors(ServerHttpSecurity.CorsSpec::disable)
             .csrf(ServerHttpSecurity.CsrfSpec::disable)
             .authorizeExchange(exchange -> {
                 exchange.pathMatchers("/scalar/**", "/scalar").permitAll();
