@@ -1,0 +1,26 @@
+<div class="flex h-dvh w-dvw flex-col bg-white">
+  <app-header-full-component />
+  <app-scroll-component class="h-full">
+    <div class="flex flex-col gap-8 p-8">
+      <app-three-parts-layout>
+        <ng-container layout-middle>
+          <div class="flex flex-col gap-8">
+            <h1 class="text-2xl font-semibold">Profil Utilisateur</h1>
+
+            <div class="flex flex-col gap-4">
+              <app-text-input-component placeholder="Username..." [(value)]="username" />
+              <app-text-input-component placeholder="Email..." [(value)]="email" />
+              <app-text-input-component placeholder="Password..." [(value)]="password" />
+            </div>
+
+            <app-button-component variant="primary" class="mx-auto w-fit" (click)="onClick()">
+              Sauvegarder
+            </app-button-component>
+          </div>
+        </ng-container>
+      </app-three-parts-layout>
+
+      <hr />
+    </div>
+  </app-scroll-component>
+</div>

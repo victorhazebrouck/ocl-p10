@@ -1,0 +1,8 @@
+<input
+  class="w-full cursor-text rounded-md border-2 border-violet-500 px-4 py-2"
+  [ngClass]="[class()]"
+  [name]="name()"
+  [placeholder]="placeholder()"
+  [value]="value()"
+  (input)="value.set($any($event.target).value)"
+/>

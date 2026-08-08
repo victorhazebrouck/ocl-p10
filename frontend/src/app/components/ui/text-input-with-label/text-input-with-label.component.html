@@ -1,0 +1,10 @@
+<div [ngClass]="[class()]">
+  <p class="-mb-1">{{ label() }}</p>
+  <input
+    class="w-full cursor-text rounded-md border px-4 py-2"
+    [name]="label()"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    (input)="value.set($any($event.target).value)"
+  />
+</div>

@@ -1,0 +1,105 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false,
+    "schematicCollections": ["angular-eslint"]
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "mddweb": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [{ "glob": "**/*", "input": "public" }],
+            "styles": ["src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true },
+            "e2e": { "extractLicenses": false, "sourceMap": true, "namedChunks": true }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "options": { "proxyConfig": "proxy.conf.json" },
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": { "buildTarget": "mddweb:build:production" },
+            "development": { "buildTarget": "mddweb:build:development" }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "coverage": true,
+            "coverageThresholds": { "statements": 80, "branches": 80, "functions": 80, "lines": 80 }
+          }
+        },
+        "e2e": {
+          "builder": "@cypress/schematic:cypress",
+          "options": { "devServerTarget": "mddweb:serve", "watch": true, "headless": false }
+        },
+
+        "e2e-build-coverage": {
+          "builder": "@angular-builders/custom-webpack:browser",
+          "options": {
+            "main": "src/main.ts",
+            "index": "src/index.html",
+            "outputPath": "dist/mddweb",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [{ "glob": "**/*", "input": "public" }],
+            "styles": ["src/styles.css"],
+            "customWebpackConfig": {
+              "path": "./cypress/coverage.webpack.js",
+              "mergeStrategies": { "module.rules": "append" }
+            }
+          }
+        },
+        "e2e-serve-coverage": {
+          "builder": "@angular-builders/custom-webpack:dev-server",
+          "options": {
+            "buildTarget": "mddweb:e2e-build-coverage"
+          }
+        },
+        "e2e-ci": {
+          "builder": "@cypress/schematic:cypress",
+          "options": {
+            "coverage": true,
+            "browser": "chromium",
+            "devServerTarget": "mddweb:e2e-serve-coverage",
+            "headless": true,
+            "watch": false
+          }
+        },
+
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": { "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"] }
+        }
+      }
+    }
+  }
+}
