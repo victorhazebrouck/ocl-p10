@@ -18,8 +18,12 @@ spring:
     locations: classpath:migrations
 
 logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{40} - %msg%n"
   level:
+    # org.springframework.security: INFO
     org.springframework.security: TRACE
+    com.ycyw.demo: DEBUG
 
 server:
   error:

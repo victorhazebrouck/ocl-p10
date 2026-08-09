@@ -1,5 +1,6 @@
 package com.ycyw.demo.chat;
 
+import com.ycyw.demo.auth.user.AuthUserEntity;
 import com.ycyw.demo.auth.user.AuthUserService;
 import com.ycyw.demo.chat.ChatDtos.ChatWithMessagesAndUser;
 import lombok.RequiredArgsConstructor;
@@ -33,8 +34,7 @@ public class ChatService {
     public Mono<ChatEntity> createNewChat(long userIdClient, String firstMessage) {
         return userService
             .findAvailableHelper()
-            // .switchIfEmpty(Mono.error(new InternalError("No helper found")))
-            .flatMap(helper -> chatRepository.save(new ChatEntity(null, userIdClient, helper.id())))
+            .flatMap(helper -> chatRepository.save(new ChatEntity(null, userIdClient, helper.id(), false)))
             .delayUntil(chat -> {
                 var msg = new ChatMessageEntity(null, chat.id(), userIdClient, firstMessage);
                 return chatMessageRepository.save(msg);
@@ -44,6 +44,10 @@ public class ChatService {
     public Mono<ChatMessageEntity> insertMessage(long chatId, long userId, String content) {
         var msg = new ChatMessageEntity(null, chatId, userId, content);
         return chatMessageRepository.save(msg);
+    }
+
+    public Mono<Void> archiveChatById(long chatId, AuthUserEntity user) {
+        return chatRepository.findById(chatId).flatMap(chat -> chatRepository.deleteById(chatId));
     }
 
     public Mono<ChatWithMessagesAndUser> getFullChatById(long userId, long chatId) {

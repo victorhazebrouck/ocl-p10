@@ -1,0 +1,28 @@
+<div class="chat-test">
+  @if (chatResource.isLoading()) {
+      <p>Loading...</p>
+  }
+  @if (!chatResource.isLoading() && chatResource.value()!.length === 0) {
+      <p>No chats found.</p>
+  }
+  @if (!chatResource.isLoading() && chatsActive().length) {
+    <p class="text-xl">Active chats</p>
+    <ul class="flex flex-col gap-2">
+      @for (chat of chatsActive(); track chat.id) {
+        <app-button-component [routerLink]="['/chat/', chat.id]">
+            Chat #{{ chat.id }}
+        </app-button-component>
+      }
+    </ul>
+  }
+  @if (!chatResource.isLoading() && chatsArchived().length) {
+    <p class="text-xl">Archived chats</p>
+    <ul class="flex flex-col gap-2">
+      @for (chat of chatsArchived(); track chat.id) {
+        <app-button-component [routerLink]="['/chat/', chat.id]">
+            Chat #{{ chat.id }}
+        </app-button-component>
+      }
+    </ul>
+  }
+</div>

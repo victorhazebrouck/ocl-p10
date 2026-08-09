@@ -8,5 +8,6 @@ import org.springframework.data.relational.core.mapping.Table;
 public record ChatEntity(
     @Id @Column("ID") Long id,
     @Column("CLIENT_ID") Long clientId,
-    @Column("HELPER_ID") Long helperId
+    @Column("HELPER_ID") Long helperId,
+    @Column("IS_ARCHIVED") Boolean isArchived
 ) {}

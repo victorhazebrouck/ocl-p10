@@ -31,8 +31,7 @@ public class SecurityConfig {
             .authorizeExchange(exchange -> {
                 exchange.pathMatchers("/scalar/**", "/scalar").permitAll();
                 exchange.pathMatchers("/auth/signin", "/auth/signup", "/auth/refresh").permitAll();
-                // exchange.anyExchange().authenticated();
-                exchange.anyExchange().permitAll();
+                exchange.anyExchange().authenticated();
             })
             .oauth2ResourceServer(oauth2 -> {
                 oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter));

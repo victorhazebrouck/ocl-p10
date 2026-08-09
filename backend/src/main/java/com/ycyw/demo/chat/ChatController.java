@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -47,7 +48,6 @@ public class ChatController {
     }
 
     @GetMapping("/api/chats/{id}")
-    @ResponseStatus(HttpStatus.OK)
     public Mono<ChatWithMessagesAndUser> getFullChat(
         @PathVariable long id,
         @AuthenticationPrincipal AuthUserEntity user
@@ -65,5 +65,13 @@ public class ChatController {
         return chatService
             .insertMessage(id, user.id(), chat.getContent())
             .flatMap(_e -> chatService.getFullChatById(user.id(), id));
+    }
+
+    @DeleteMapping("/api/chats/{id}")
+    public Mono<ChatWithMessagesAndUser> archiveChat(
+        @PathVariable long id,
+        @AuthenticationPrincipal AuthUserEntity user
+    ) {
+        return chatService.getFullChatById(user.id(), id);
     }
 }

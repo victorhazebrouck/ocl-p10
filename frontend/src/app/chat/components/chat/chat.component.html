@@ -1,0 +1,23 @@
+@if (isInitialLoading()) {
+    <p>Loading...</p>
+}
+@if (chatResource.error(); as error) {
+    <p>Error: {{ error }}</p>
+}
+@if (!chatResource.error() && !isInitialLoading()) {
+    <div class="flex flex-col gap-6 p-10">
+        <ul class="flex flex-col gap-2">
+            @for (message of messagesPopulated(); track message.id) {
+                <li>
+                    <p>{{ message.user?.email }}</p>
+                    <p>{{ message.contents }}</p>
+                </li>
+            }
+        </ul>
+
+        <div class="flex items-center justify-center gap-2">
+            <app-textarea-component class="w-full" placeholder="message...." [(value)]="newMessageContent"/>
+            <app-button-component class="w-fit" (click)="sendMessage()"> Send </app-button-component>
+        </div>
+    </div>
+}

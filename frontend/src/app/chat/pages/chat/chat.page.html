@@ -1,0 +1,11 @@
+<div class="flex h-dvh w-dvw flex-col bg-white">
+  <app-header-full-component />
+
+  <div class="flex flex-col p-10 gap-10">
+    <app-chat-list-component/>
+
+    @if (role() == "USER") {
+        <app-button-component class="size-fit" (click)="newChat()"> New Chat </app-button-component>
+    }
+  </div>
+</div>

@@ -4,8 +4,6 @@ import { Observable } from "rxjs";
 import { Chat } from "../models/chat.model";
 import { ChatWithMessagesAndUser } from "../models/chat-with-message-and-user.model";
 
-
-
 export interface ChatCreateDto {
   firstMessage: string;
 }
@@ -26,9 +24,7 @@ export class ChatService {
   }
 
   createChat(firstMessage: string): Observable<Chat> {
-    const body: ChatCreateDto = {
-      firstMessage,
-    };
+    const body: ChatCreateDto = { firstMessage };
     return this.http.post<Chat>(this.apiUrl, body);
   }
 
@@ -38,9 +34,7 @@ export class ChatService {
   }
 
   sendMessage(id: number, content: string): Observable<ChatWithMessagesAndUser> {
-    const body: ChatMessageCreateDto = {
-      content,
-    };
+    const body: ChatMessageCreateDto = { content };
     const url = `${this.apiUrl}/${id}`;
     return this.http.post<ChatWithMessagesAndUser>(url, body);
   }
