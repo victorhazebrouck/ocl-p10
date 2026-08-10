@@ -15,9 +15,16 @@
             }
         </ul>
 
-        <div class="flex items-center justify-center gap-2">
-            <app-textarea-component class="w-full" placeholder="message...." [(value)]="newMessageContent"/>
-            <app-button-component class="w-fit" (click)="sendMessage()"> Send </app-button-component>
-        </div>
+        @if (!isArchived()) {
+            <div class="flex items-center justify-center gap-2">
+                <app-textarea-component class="w-full" placeholder="message...." [(value)]="newMessageContent"/>
+                <app-button-component class="w-fit" (click)="sendMessage()"> Send </app-button-component>
+            </div>
+
+            <app-button-component class="w-fit" (click)="archiveChat()"> Archive conversation </app-button-component>
+        }
+        @else {
+            <p> Conversation is archived </p>
+        }
     </div>
 }

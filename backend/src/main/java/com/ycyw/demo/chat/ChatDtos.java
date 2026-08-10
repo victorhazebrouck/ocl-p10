@@ -15,6 +15,7 @@ public class ChatDtos {
         public AuthUserEntity client;
         public AuthUserEntity helper;
         public List<ChatMessageEntity> chats;
+        public boolean isArchived;
     }
 
     @Data

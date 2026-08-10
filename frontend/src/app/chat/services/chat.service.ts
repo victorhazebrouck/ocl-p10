@@ -17,25 +17,26 @@ export interface ChatMessageCreateDto {
 })
 export class ChatService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = "/api/chats";
 
   getAllChats(): Observable<Chat[]> {
-    return this.http.get<Chat[]>(this.apiUrl);
+    return this.http.get<Chat[]>("/api/chats");
   }
 
   createChat(firstMessage: string): Observable<Chat> {
     const body: ChatCreateDto = { firstMessage };
-    return this.http.post<Chat>(this.apiUrl, body);
+    return this.http.post<Chat>("/api/chats", body);
   }
 
   getChat(id: number): Observable<ChatWithMessagesAndUser> {
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.get<ChatWithMessagesAndUser>(url);
+    return this.http.get<ChatWithMessagesAndUser>(`/api/chats/${id}`);
   }
 
   sendMessage(id: number, content: string): Observable<ChatWithMessagesAndUser> {
     const body: ChatMessageCreateDto = { content };
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.post<ChatWithMessagesAndUser>(url, body);
+    return this.http.post<ChatWithMessagesAndUser>(`/api/chats/${id}`, body);
+  }
+
+  archiveChat(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/chats/${id}`);
   }
 }

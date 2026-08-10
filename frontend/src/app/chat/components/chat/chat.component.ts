@@ -24,6 +24,7 @@ export class ChatComponent {
     this.messages().map((message) => ({ ...message, user: this.getUser(message.ownerId) })),
   );
   isInitialLoading = computed(() => this.chatResource.isLoading() && !this.chatResource.value());
+  isArchived = computed(() => this.chatResource.value()?.isArchived);
 
   constructor() {
     const interval = setInterval(() => this.chatResource.reload(), 1000 * 5);
@@ -52,5 +53,12 @@ export class ChatComponent {
         },
         error: (err) => console.log(err),
       });
+  }
+
+  archiveChat() {
+    this.chatService.archiveChat(Number(this.route.snapshot.paramMap.get("id"))).subscribe({
+      next: () => this.chatResource.reload(),
+      error: (err) => console.error(err),
+    });
   }
 }

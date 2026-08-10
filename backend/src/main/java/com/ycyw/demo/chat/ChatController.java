@@ -68,10 +68,10 @@ public class ChatController {
     }
 
     @DeleteMapping("/api/chats/{id}")
-    public Mono<ChatWithMessagesAndUser> archiveChat(
+    public Mono<ChatEntity> archiveChat(
         @PathVariable long id,
         @AuthenticationPrincipal AuthUserEntity user
     ) {
-        return chatService.getFullChatById(user.id(), id);
+        return chatService.archiveChatById(id, user);
     }
 }

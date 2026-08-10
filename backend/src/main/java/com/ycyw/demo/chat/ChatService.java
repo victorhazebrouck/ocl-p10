@@ -34,7 +34,9 @@ public class ChatService {
     public Mono<ChatEntity> createNewChat(long userIdClient, String firstMessage) {
         return userService
             .findAvailableHelper()
-            .flatMap(helper -> chatRepository.save(new ChatEntity(null, userIdClient, helper.id(), false)))
+            .flatMap(helper ->
+                chatRepository.save(new ChatEntity(null, userIdClient, helper.id(), false))
+            )
             .delayUntil(chat -> {
                 var msg = new ChatMessageEntity(null, chat.id(), userIdClient, firstMessage);
                 return chatMessageRepository.save(msg);
@@ -46,8 +48,11 @@ public class ChatService {
         return chatMessageRepository.save(msg);
     }
 
-    public Mono<Void> archiveChatById(long chatId, AuthUserEntity user) {
-        return chatRepository.findById(chatId).flatMap(chat -> chatRepository.deleteById(chatId));
+    public Mono<ChatEntity> archiveChatById(long chatId, AuthUserEntity user) {
+        return chatRepository
+            .findById(chatId)
+            .map(chat -> new ChatEntity(chat.id(), chat.clientId(), chat.helperId(), true))
+            .flatMap(chat -> chatRepository.save(chat));
     }
 
     public Mono<ChatWithMessagesAndUser> getFullChatById(long userId, long chatId) {
@@ -66,6 +71,7 @@ public class ChatService {
                         .client(tuple.getT1())
                         .helper(tuple.getT2())
                         .chats(tuple.getT3())
+                        .isArchived(chat.isArchived())
                         .build()
                 )
             );

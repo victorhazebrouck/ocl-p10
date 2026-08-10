@@ -1,11 +1,11 @@
 <div class="chat-test">
-  @if (chatResource.isLoading()) {
+  @if (isInitialLoading()) {
       <p>Loading...</p>
   }
   @if (!chatResource.isLoading() && chatResource.value()!.length === 0) {
       <p>No chats found.</p>
   }
-  @if (!chatResource.isLoading() && chatsActive().length) {
+  @if (!isInitialLoading() && chatsActive().length) {
     <p class="text-xl">Active chats</p>
     <ul class="flex flex-col gap-2">
       @for (chat of chatsActive(); track chat.id) {
@@ -15,7 +15,7 @@
       }
     </ul>
   }
-  @if (!chatResource.isLoading() && chatsArchived().length) {
+  @if (!isInitialLoading() && chatsArchived().length) {
     <p class="text-xl">Archived chats</p>
     <ul class="flex flex-col gap-2">
       @for (chat of chatsArchived(); track chat.id) {

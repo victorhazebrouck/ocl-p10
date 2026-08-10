@@ -6,4 +6,5 @@ export interface ChatWithMessagesAndUser {
   client: User;
   helper: User;
   chats: ChatMessage[];
+  isArchived: boolean;
 }
